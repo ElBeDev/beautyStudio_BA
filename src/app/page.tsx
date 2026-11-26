@@ -384,7 +384,7 @@ export default async function Home() {
             <div>
               <p className="label">WhatsApp</p>
               <p className="mt-3 text-sm leading-6 text-white/80">
-                <a href={wa(defaultMessage(c.location))} {...ext} className="hover:text-rosa">
+                <a href={wa(defaultMessage())} {...ext} className="hover:text-rosa">
                   {c.contact.phoneDisplay}
                 </a>
               </p>

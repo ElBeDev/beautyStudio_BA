@@ -12,9 +12,12 @@ export function addressText(loc: SiteContent["location"]) {
 }
 
 /** Mensaje del botón "Agendar cita" y del WhatsApp del pie. */
-export const defaultMessage = (loc: SiteContent["location"]) => {
+export const defaultMessage = () => "Hola, vi tu página y me interesa agendar una cita. ¿Me das más información?";
+
+/** Mensaje del botón "Ubicación": lleva la dirección del local (Contacto → Dirección en el panel). */
+export const locationMessage = (loc: SiteContent["location"]) => {
   const address = addressText(loc);
-  return address ? `Hola, quiero agendar cita en tu local ubicado en ${address}.` : "Hola, quiero agendar cita.";
+  return address ? `Hola, quiero ir a tu local ubicado en ${address}. ¿Me confirmas cómo llegar?` : "";
 };
 
 export const serviceMessage = (firstName: string, service: string) =>
