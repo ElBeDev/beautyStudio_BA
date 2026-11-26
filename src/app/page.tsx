@@ -295,7 +295,7 @@ export default async function Home() {
         <h2 className="display text-5xl sm:text-7xl">{c.booking.title}</h2>
         <p className="mt-4 text-xl font-light italic sm:text-2xl">{c.booking.subtitle}</p>
         <div className="mt-14 grid gap-14 lg:grid-cols-2 lg:gap-20">
-          <BookingForm services={allServiceNames(c)} firstName={first} whatsapp={c.contact.whatsapp} />
+          <BookingForm services={allServiceNames(c)} firstName={first} whatsapp={c.contact.whatsapp} location={c.location} />
           <div className="relative min-h-[360px] bg-rosa-soft">
             <iframe
               title={`Mapa de ${c.name}`}
@@ -324,7 +324,7 @@ export default async function Home() {
 
   return (
     <>
-      <Nav name={c.name} whatsapp={c.contact.whatsapp} menu={c.menu} location={c.location} />
+      <Nav name={c.name} whatsapp={c.contact.whatsapp} menu={c.menu} />
       <main id="inicio">
         {/* PORTADA */}
         <section className="relative isolate flex h-svh min-h-[620px] flex-col justify-end overflow-hidden bg-vino text-white">

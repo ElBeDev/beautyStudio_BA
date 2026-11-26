@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { whatsappUrl } from "@/lib/whatsapp";
+import type { SiteContent } from "@/content/site";
+import { locationMessage, whatsappUrl } from "@/lib/whatsapp";
 
 const field =
   "w-full rounded-none border-0 border-b border-dashed border-ink/50 bg-transparent px-0 py-3 text-lg text-ink placeholder:text-ink/40 placeholder:italic focus:border-solid focus:border-ink focus:outline-none";
@@ -12,16 +13,27 @@ function formatDate(iso: string) {
   return new Date(y, m - 1, d).toLocaleDateString("es-CO", { weekday: "long", day: "numeric", month: "long" });
 }
 
-export function BookingForm({ services, firstName, whatsapp }: { services: string[]; firstName: string; whatsapp: string }) {
+export function BookingForm({
+  services,
+  firstName,
+  whatsapp,
+  location,
+}: {
+  services: string[];
+  firstName: string;
+  whatsapp: string;
+  location: SiteContent["location"];
+}) {
   const [name, setName] = useState("");
   const [service, setService] = useState(services[0] ?? "Otro / no estoy segura");
   const [date, setDate] = useState("");
   const [notes, setNotes] = useState("");
+  const whereMsg = locationMessage(location);
 
   const onSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const lines = [
-      `Hola ${firstName}, ${name.trim() ? `soy ${name.trim()} y ` : ""}quiero agendar una cita.`,
+      `Hola ${firstName}, ${name.trim() ? `soy ${name.trim()}, ` : ""}vi tu página y me interesa agendar una cita.`,
       `Servicio: ${service}`,
       date ? `Fecha: ${formatDate(date)}` : null,
       notes.trim() ? `Detalles: ${notes.trim()}` : null,
@@ -68,6 +80,19 @@ export function BookingForm({ services, firstName, whatsapp }: { services: strin
           +
         </span>
       </button>
+      {whereMsg && (
+        <a
+          href={whatsappUrl(whatsapp, whereMsg)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="label -mt-4 flex items-center justify-between border border-ink px-6 py-5 text-ink transition-colors hover:bg-ink hover:text-rosa"
+        >
+          Ubicación
+          <span aria-hidden="true" className="text-xl leading-none font-light">
+            +
+          </span>
+        </a>
+      )}
       <p className="text-sm text-muted italic">Se abre WhatsApp con tu mensaje listo. {firstName} te confirma disponibilidad.</p>
     </form>
   );

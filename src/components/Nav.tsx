@@ -1,14 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { MENU_LINKS, menuStyles, type Menu, type SiteContent } from "@/content/site";
-import { defaultMessage, locationMessage, whatsappUrl } from "@/lib/whatsapp";
+import { MENU_LINKS, menuStyles, type Menu } from "@/content/site";
+import { defaultMessage, whatsappUrl } from "@/lib/whatsapp";
 
 /** Caja flotante con el nombre y el menú, y botón fijo para agendar. Letras, tamaños y textos vienen del panel. */
-export function Nav({ name, whatsapp, menu, location }: { name: string; whatsapp: string; menu: Menu; location: SiteContent["location"] }) {
+export function Nav({ name, whatsapp, menu }: { name: string; whatsapp: string; menu: Menu }) {
   const [open, setOpen] = useState(false);
   const styles = menuStyles(menu);
-  const whereMsg = locationMessage(location);
   const links = menu.items.filter((i) => i.show).map((i) => ({ href: MENU_LINKS[i.id], label: i.label }));
 
   useEffect(() => {
@@ -55,34 +54,18 @@ export function Nav({ name, whatsapp, menu, location }: { name: string; whatsapp
         </nav>
       </header>
 
-      <div className="fixed right-4 bottom-4 z-30 flex flex-col items-stretch gap-2 sm:right-6 sm:bottom-6">
-        <a
-          href={whatsappUrl(whatsapp, defaultMessage())}
-          target="_blank"
-          rel="noopener noreferrer"
-          style={styles.button}
-          className="flex items-center justify-between gap-4 bg-ink px-6 py-3.5 text-rosa transition-colors hover:bg-vino"
-        >
-          {menu.button}
-          <span aria-hidden="true" className="text-xl leading-none font-light">
-            +
-          </span>
-        </a>
-        {whereMsg && (
-          <a
-            href={whatsappUrl(whatsapp, whereMsg)}
-            target="_blank"
-            rel="noopener noreferrer"
-            style={styles.button}
-            className="flex items-center justify-between gap-4 bg-white px-6 py-3.5 text-ink shadow-sm transition-colors hover:text-vino"
-          >
-            Ubicación
-            <span aria-hidden="true" className="text-xl leading-none font-light">
-              +
-            </span>
-          </a>
-        )}
-      </div>
+      <a
+        href={whatsappUrl(whatsapp, defaultMessage())}
+        target="_blank"
+        rel="noopener noreferrer"
+        style={styles.button}
+        className="fixed right-4 bottom-4 z-30 flex items-center gap-4 bg-ink px-6 py-3.5 text-rosa transition-colors hover:bg-vino sm:right-6 sm:bottom-6"
+      >
+        {menu.button}
+        <span aria-hidden="true" className="text-xl leading-none font-light">
+          +
+        </span>
+      </a>
     </>
   );
 }
